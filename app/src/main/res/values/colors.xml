@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_bg">#FFB868</color>
+    <color name="playing_stroke">#FFB868</color>
+    <color name="playing_bg">#4A3420</color>
+</resources>

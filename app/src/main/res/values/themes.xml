@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FiFa" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#FFB868</item>
+        <item name="colorOnPrimary">#4A2800</item>
+        <item name="colorPrimaryContainer">#6A3C00</item>
+        <item name="colorOnPrimaryContainer">#FFDCBD</item>
+        <item name="colorSecondary">#E1C1A4</item>
+        <item name="colorOnSecondary">#402C18</item>
+        <item name="colorSecondaryContainer">#59422C</item>
+        <item name="colorOnSecondaryContainer">#FEDCBE</item>
+        <item name="colorTertiary">#BFCC9A</item>
+        <item name="colorError">#FFB4AB</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorErrorContainer">#93000A</item>
+        <item name="colorOnErrorContainer">#FFDAD6</item>
+        <item name="android:colorBackground">#17120E</item>
+        <item name="colorOnBackground">#ECE0D9</item>
+        <item name="colorSurface">#17120E</item>
+        <item name="colorOnSurface">#ECE0D9</item>
+        <item name="colorSurfaceVariant">#51443A</item>
+        <item name="colorOnSurfaceVariant">#D5C3B5</item>
+        <item name="colorOutline">#9E8E81</item>
+        <item name="colorOutlineVariant">#51443A</item>
+        <item name="colorSurfaceContainerLowest">#120D09</item>
+        <item name="colorSurfaceContainerLow">#201A16</item>
+        <item name="colorSurfaceContainer">#241E1A</item>
+        <item name="colorSurfaceContainerHigh">#2F2924</item>
+        <item name="colorSurfaceContainerHighest">#3A332E</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="FiFa.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="contentPadding">16dp</item>
+        <item name="cardCornerRadius">24dp</item>
+    </style>
+
+    <style name="FiFa.CardTitle" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="FiFa.Caption" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceBodySmall</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+</resources>

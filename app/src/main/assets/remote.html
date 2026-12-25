@@ -1,0 +1,71 @@
+<!doctype html><html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#181510"><title>FiFa · Pult</title>
+<style>
+*{box-sizing:border-box}body{background:#181510;color:#fff3e7;max-width:540px;margin:auto;padding:18px;font:16px system-ui}
+header{position:sticky;top:0;background:#181510;padding:12px 0;z-index:1}h1{font-size:25px;margin:0 0 10px}
+button,input,label{display:block;width:100%;padding:16px;border:0;border-radius:16px;background:#352d25;color:inherit;font:inherit;text-align:left;overflow-wrap:anywhere}
+button,label{cursor:pointer}button:active{background:#86562e}#stop{background:#bd3528;text-align:center;font-weight:bold}label,#join{background:#ffbd77;color:#311b00;text-align:center;font-weight:600}
+p,small{color:#dbc7b5}section{display:flex;gap:8px;margin:8px 0}section button:first-child{width:60px;color:#ffbd77;font-size:22px}#join{width:105px}#now{margin-bottom:10px;overflow-wrap:anywhere}
+[hidden]{display:none}.active{outline:2px solid #ffbd77}progress{width:100%;accent-color:#ffbd77}#info{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>FiFa · Pult</h1><small>Yalnız parkda və etibarlı Wi-Fi şəbəkəsində istifadə et.</small>
+<form id="login"><section><input id="pin" inputmode="numeric" maxlength="6" placeholder="6 rəqəmli PIN" required><button id="join">Qoşul</button></section></form>
+<header id="bar" hidden><div id="now"></div><button id="stop">■　STOP ALL</button></header>
+<p id="error" role="alert"></p>
+<main hidden id="panel">
+<label>＋　Səs və ya video əlavə et<input hidden multiple type="file" id="files" accept="audio/*,video/*,.m4a,.mov,.mp4,.ogg,.opus"></label>
+<p>Audio və ya AAC səsli MP4/MOV · hər fayl 250 MB-dək</p>
+<progress id="progress" hidden></progress><p id="info" role="status"></p>
+<div id="list"></div></main>
+<script>
+const el=id=>document.getElementById(id)
+let key=location.hash.slice(1), version=0, rendered=''
+if(key){history.replaceState(null,'','/');el('pin').value=key}
+async function request(path,name='',body=null){
+ const r=await fetch('/'+path,{method:'POST',headers:{'X-Pin':key,'X-Name':encodeURIComponent(name)},body})
+ const t=await r.text()
+ if(r.status===403){el('login').hidden=false;el('bar').hidden=el('panel').hidden=true;key=''}
+ if(!r.ok)throw Error(t)
+ return t
+}
+async function update(path='list',name=''){
+ const v=++version
+ try{
+ const data=JSON.parse(await request(path,name))
+ if(v!==version)return
+ el('login').hidden=true; el('bar').hidden=el('panel').hidden=false;el('error').textContent=''
+ el('now').textContent=data.playing?'▶ '+data.playing:'Hazırdır'
+ const state=JSON.stringify(data)
+ if(rendered===state)return
+ rendered=state
+ el('list').textContent=data.files.length?'':'Hələ səs yoxdur.'
+ for(const f of data.files){
+ const row=document.createElement('section')
+ for(const [cmd,title] of [['star',f.star?'★':'☆'],['play','▶  '+f.name]]){
+ const b=document.createElement('button');b.textContent=title
+ if(cmd==='star')b.setAttribute('aria-label','Favorit · '+f.name)
+ if(cmd==='play'&&data.playing===f.name)b.className='active'
+ b.onclick=()=>update(cmd,f.name);row.append(b)
+ }
+ el('list').append(row)
+ }
+ }catch(e){el('error').textContent=e.message}
+}
+el('login').onsubmit=e=>{e.preventDefault();key=el('pin').value;update()}
+el('stop').onclick=()=>update('stop')
+el('files').onchange=async e=>{
+ const input=e.target, files=Array.from(input.files),p=el('progress')
+ input.disabled=true;p.hidden=false;p.max=files.length;p.value=0;el('info').textContent=''
+ for(const f of files){
+ try{
+ if(f.size>262144000)throw Error('250 MB həddini keçir')
+ el('info').textContent+='✓ '+await request('upload',f.name,f)+'\n'
+ await update()
+ }catch(err){el('info').textContent+='✕ '+f.name+' · '+err.message+'\n'}
+ p.value++;if(!key)break
+ }
+ p.hidden=true;input.value='';input.disabled=false
+}
+if(key)update()
+setInterval(()=>{if(key&&!document.hidden&&!el('panel').hidden)update()},3000)
+</script></html>
