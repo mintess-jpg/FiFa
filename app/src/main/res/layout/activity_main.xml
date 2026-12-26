@@ -45,7 +45,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="FiFa"
+                    android:text="735 Sounpad"
                     android:textAppearance="?attr/textAppearanceTitleLarge"
                     android:textStyle="bold" />
 
@@ -117,7 +117,7 @@
 
                     <!-- Boost -->
                     <com.google.android.material.card.MaterialCardView
-                        style="@style/FiFa.Card"
+                        style="@style/Soundpad735.Card"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
 
@@ -141,7 +141,7 @@
                                     app:tint="?attr/colorPrimary" />
 
                                 <TextView
-                                    style="@style/FiFa.CardTitle"
+                                    style="@style/Soundpad735.CardTitle"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
@@ -171,7 +171,7 @@
                                 android:valueTo="30" />
 
                             <TextView
-                                style="@style/FiFa.Caption"
+                                style="@style/Soundpad735.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Zəif hissələri gücləndirir, pikləri avtomatik məhdudlaşdırır." />
@@ -180,7 +180,7 @@
 
                     <!-- Səs növü -->
                     <com.google.android.material.card.MaterialCardView
-                        style="@style/FiFa.Card"
+                        style="@style/Soundpad735.Card"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
 
@@ -190,13 +190,13 @@
                             android:orientation="vertical">
 
                             <TextView
-                                style="@style/FiFa.CardTitle"
+                                style="@style/Soundpad735.CardTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Səs rejimi" />
 
                             <TextView
-                                style="@style/FiFa.Caption"
+                                style="@style/Soundpad735.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
@@ -271,7 +271,7 @@
 
                     <!-- Çıxış -->
                     <com.google.android.material.card.MaterialCardView
-                        style="@style/FiFa.Card"
+                        style="@style/Soundpad735.Card"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
 
@@ -287,7 +287,7 @@
                                 android:orientation="horizontal">
 
                                 <TextView
-                                    style="@style/FiFa.CardTitle"
+                                    style="@style/Soundpad735.CardTitle"
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
@@ -324,7 +324,7 @@
 
                     <!-- Server -->
                     <com.google.android.material.card.MaterialCardView
-                        style="@style/FiFa.Card"
+                        style="@style/Soundpad735.Card"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
 
@@ -384,7 +384,7 @@
 
                             <TextView
                                 android:id="@+id/serverStatus"
-                                style="@style/FiFa.Caption"
+                                style="@style/Soundpad735.Caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
@@ -415,7 +415,7 @@
 
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/soundsCard"
-                        style="@style/FiFa.Card"
+                        style="@style/Soundpad735.Card"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
 
@@ -426,7 +426,7 @@
 
                             <TextView
                                 android:id="@+id/soundsTitle"
-                                style="@style/FiFa.CardTitle"
+                                style="@style/Soundpad735.CardTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginBottom="12dp"
@@ -434,7 +434,7 @@
 
                             <TextView
                                 android:id="@+id/emptyText"
-                                style="@style/FiFa.Caption"
+                                style="@style/Soundpad735.Caption"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:paddingTop="16dp"

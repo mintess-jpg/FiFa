@@ -10,8 +10,8 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:label="FiFa 1.1"
-        android:theme="@style/Theme.FiFa">
+        android:label="735 Sounpad"
+        android:theme="@style/Theme.Soundpad735">
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"

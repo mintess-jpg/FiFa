@@ -1,4 +1,4 @@
-package com.mintess.fifa
+package az.mintess.soundpad735
 
 import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
@@ -38,7 +38,7 @@ class BoostPlayer(
     fun setBoostDb(db: Float) { gain = dbToGain(db) }
 
     fun start() {
-        thread = Thread({ runLoop() }, "FiFa-player").also { it.start() }
+        thread = Thread({ runLoop() }, "735 Sounpad-player").also { it.start() }
     }
 
     /** İstifadəçi dayandırdı — onFinished çağırılmır. */

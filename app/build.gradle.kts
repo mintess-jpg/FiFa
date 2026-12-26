@@ -4,18 +4,17 @@ plugins {
 }
 
 android {
-    namespace = "com.mintess.fifa"
+    namespace = "az.mintess.soundpad735"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.mintess.fifa"
+        applicationId = "az.mintess.soundpad735"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
-    buildTypes { getByName("debug") { applicationIdSuffix = ".preview" } }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "FiFa"
+rootProject.name = "735 Sounpad"
 include(":app")

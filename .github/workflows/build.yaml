@@ -1,4 +1,4 @@
-name: FiFa preview
+name: 735 Sounpad preview
 on:
   workflow_dispatch:
   push:
@@ -20,5 +20,5 @@ jobs:
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: FiFa-preview
+          name: 735-Sounpad-preview
           path: app/build/outputs/apk/debug/*.apk
